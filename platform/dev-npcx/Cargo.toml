@@ -69,12 +69,3 @@ platform-common = { path = "../platform-common", features = ["mock"] }
 
 [package.metadata.cargo-machete]
 ignored = ["cortex-m", "cortex-m-rt", "embassy-time"]
-
-# The npcx HAL uses git deps, which causes silent breakage (likely due to time-driver issues)
-# So patch them all to crates.io
-[patch."https://github.com/embassy-rs/embassy"]
-embassy-executor = "=0.10.0"
-embassy-futures = "=0.1.2"
-embassy-time-driver = "=0.2.2"
-embassy-time-queue-utils = "=0.3.0"
-embassy-time = "=0.5.1"

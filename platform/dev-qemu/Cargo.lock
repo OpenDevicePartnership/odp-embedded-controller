@@ -29,7 +29,7 @@ dependencies = [
 [[package]]
 name = "battery-service"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "battery-service-interface",
  "defmt 0.3.100",
@@ -43,7 +43,7 @@ dependencies = [
 [[package]]
 name = "battery-service-interface"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embedded-batteries-async",
@@ -53,7 +53,7 @@ dependencies = [
 [[package]]
 name = "battery-service-relay"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "battery-service-interface",
  "defmt 0.3.100",
@@ -284,7 +284,7 @@ version = "0.1.0"
 dependencies = [
  "defmt 0.3.100",
  "defmt-semihosting",
- "embassy-executor 0.10.0",
+ "embassy-executor",
  "embassy-qemu-riscv",
  "embedded-services",
  "hidi2c-target-service",
@@ -320,18 +320,6 @@ dependencies = [
 
 [[package]]
 name = "embassy-executor"
-version = "0.9.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "06070468370195e0e86f241c8e5004356d696590a678d47d6676795b2e439c6b"
-dependencies = [
- "critical-section",
- "document-features",
- "embassy-executor-macros 0.7.0",
- "embassy-executor-timer-queue",
-]
-
-[[package]]
-name = "embassy-executor"
 version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d0d3b15c9d7dc4fec1d8cb77112472fb008b3b28c51ad23838d83587a6d2f1e"
@@ -340,20 +328,8 @@ dependencies = [
  "critical-section",
  "defmt 1.1.0",
  "document-features",
- "embassy-executor-macros 0.8.0",
+ "embassy-executor-macros",
  "embassy-executor-timer-queue",
-]
-
-[[package]]
-name = "embassy-executor-macros"
-version = "0.7.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dfdddc3a04226828316bf31393b6903ee162238576b1584ee2669af215d55472"
-dependencies = [
- "darling",
- "proc-macro2",
- "quote",
- "syn",
 ]
 
 [[package]]
@@ -392,14 +368,12 @@ dependencies = [
 [[package]]
 name = "embassy-qemu-riscv"
 version = "0.2.1"
-source = "git+https://github.com/dymk/qemu-riscv-rs?rev=a1ff86d62c683928464bf310de7d8ad965d5bd9b#a1ff86d62c683928464bf310de7d8ad965d5bd9b"
+source = "git+https://github.com/kurtjd/qemu-riscv-rs?branch=update-embassy-sync#4bd8b3277c91c10d9b3eb0fab12264ce0da421b5"
 dependencies = [
  "critical-section",
  "defmt 1.1.0",
- "embassy-executor 0.9.1",
- "embassy-futures",
  "embassy-hal-internal",
- "embassy-sync 0.7.2",
+ "embassy-sync",
  "embassy-time-driver",
  "embassy-time-queue-utils",
  "embedded-hal 1.0.0",
@@ -414,31 +388,16 @@ dependencies = [
 
 [[package]]
 name = "embassy-sync"
-version = "0.7.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "73974a3edbd0bd286759b3d483540f0ebef705919a5f56f4fc7709066f71689b"
-dependencies = [
- "cfg-if",
- "critical-section",
- "embedded-io-async 0.6.1",
- "futures-core",
- "futures-sink",
- "heapless 0.8.0",
-]
-
-[[package]]
-name = "embassy-sync"
 version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7bbd85cf5a5ae56bdf26f618364af642d1d0a4e245cdd75cd9aabda382f65a81"
+source = "git+https://github.com/embassy-rs/embassy?rev=3a8eedfa2dd9def1317ea658e9fa14484b133bac#3a8eedfa2dd9def1317ea658e9fa14484b133bac"
 dependencies = [
- "cfg-if",
  "critical-section",
  "defmt 1.1.0",
  "embedded-io-async 0.7.0",
  "futures-core",
  "futures-sink",
- "heapless 0.9.3",
+ "heapless",
+ "mutex-traits",
 ]
 
 [[package]]
@@ -474,7 +433,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "168297bf80aaf114b3c9ad589bf38b01b3009b9af7f97cd18086c5bbf96f5693"
 dependencies = [
  "embassy-executor-timer-queue",
- "heapless 0.9.3",
+ "heapless",
 ]
 
 [[package]]
@@ -633,16 +592,16 @@ dependencies = [
 [[package]]
 name = "embedded-services"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "bitfield 0.17.0",
  "cortex-m",
  "critical-section",
  "defmt 0.3.100",
  "embassy-futures",
- "embassy-sync 0.8.0",
+ "embassy-sync",
  "generic-array",
- "heapless 0.9.3",
+ "heapless",
  "mctp-rs",
  "num_enum",
  "paste",
@@ -724,19 +683,9 @@ dependencies = [
 
 [[package]]
 name = "heapless"
-version = "0.8.0"
+version = "0.9.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0bfb9eb618601c89945a70e254898da93b13be0388091d42117462b265bb3fad"
-dependencies = [
- "hash32",
- "stable_deref_trait",
-]
-
-[[package]]
-name = "heapless"
-version = "0.9.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "25ba4bd83f9415b58b4ed8dc5714c76e626a105be4646c02630ad730ad3b5aa4"
+checksum = "411fdef4df93751117bd9ef8caa0e7f99c65dafec5bd84313eb8e2fdd75e32f2"
 dependencies = [
  "hash32",
  "stable_deref_trait",
@@ -751,11 +700,11 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 [[package]]
 name = "hidi2c-target-service"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embassy-futures",
- "embassy-sync 0.8.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-hal 1.0.0",
  "embedded-mcu-hal 0.3.0",
@@ -822,7 +771,7 @@ dependencies = [
 [[package]]
 name = "mctp-rs"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "bit-register 0.1.0 (git+https://github.com/OpenDevicePartnership/odp-utilities)",
  "crc",
@@ -839,6 +788,12 @@ name = "memchr"
 version = "2.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79"
+
+[[package]]
+name = "mutex-traits"
+version = "1.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3929f2b5633d29cf7b6624992e5f3c1e9334f1193423e12d17be4faf678cde3f"
 
 [[package]]
 name = "nb"
@@ -897,7 +852,7 @@ dependencies = [
 [[package]]
 name = "odp-service-common"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "embedded-services",
  "static_cell",
@@ -930,9 +885,9 @@ dependencies = [
  "battery-service-relay",
  "bq40z50-rx",
  "defmt 0.3.100",
- "embassy-executor 0.10.0",
+ "embassy-executor",
  "embassy-futures",
- "embassy-sync 0.8.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-batteries-async",
  "embedded-fans-async",
@@ -964,10 +919,10 @@ checksum = "c33a9471896f1c69cecef8d20cbe2f7accd12527ce60845ff44c153bb2a21b49"
 [[package]]
 name = "power-policy-interface"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
- "embassy-sync 0.8.0",
+ "embassy-sync",
  "embedded-batteries-async",
  "embedded-services",
 ]
@@ -975,14 +930,14 @@ dependencies = [
 [[package]]
 name = "power-policy-service"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embassy-futures",
- "embassy-sync 0.8.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-services",
- "heapless 0.9.3",
+ "heapless",
  "power-policy-interface",
 ]
 
@@ -1020,7 +975,7 @@ dependencies = [
 [[package]]
 name = "qemu-riscv-pac"
 version = "0.1.0"
-source = "git+https://github.com/dymk/qemu-riscv-rs?rev=a1ff86d62c683928464bf310de7d8ad965d5bd9b#a1ff86d62c683928464bf310de7d8ad965d5bd9b"
+source = "git+https://github.com/kurtjd/qemu-riscv-rs?branch=update-embassy-sync#4bd8b3277c91c10d9b3eb0fab12264ce0da421b5"
 dependencies = [
  "critical-section",
  "riscv",
@@ -1280,16 +1235,16 @@ dependencies = [
 [[package]]
 name = "thermal-service"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embassy-futures",
- "embassy-sync 0.8.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-fans-async",
  "embedded-sensors-hal-async",
  "embedded-services",
- "heapless 0.9.3",
+ "heapless",
  "odp-service-common",
  "thermal-service-interface",
 ]
@@ -1297,7 +1252,7 @@ dependencies = [
 [[package]]
 name = "thermal-service-interface"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embassy-time",
@@ -1308,7 +1263,7 @@ dependencies = [
 [[package]]
 name = "thermal-service-relay"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embedded-services",
@@ -1349,11 +1304,11 @@ dependencies = [
 [[package]]
 name = "time-alarm-service"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embassy-futures",
- "embassy-sync 0.8.0",
+ "embassy-sync",
  "embassy-time",
  "embedded-mcu-hal 0.3.0",
  "embedded-services",
@@ -1365,11 +1320,11 @@ dependencies = [
 [[package]]
 name = "time-alarm-service-interface"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "bitfield 0.17.0",
  "defmt 0.3.100",
- "embassy-sync 0.8.0",
+ "embassy-sync",
  "embedded-mcu-hal 0.3.0",
  "num_enum",
  "zerocopy",
@@ -1378,7 +1333,7 @@ dependencies = [
 [[package]]
 name = "time-alarm-service-relay"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "bitfield 0.17.0",
  "defmt 0.3.100",
@@ -1459,10 +1414,10 @@ checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
 [[package]]
 name = "uart-service"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
- "embassy-sync 0.8.0",
+ "embassy-sync",
  "embedded-io-async 0.7.0",
  "embedded-services",
  "mctp-rs",
@@ -1550,3 +1505,8 @@ dependencies = [
  "quote",
  "syn",
 ]
+
+[[patch.unused]]
+name = "embassy-npcx"
+version = "0.1.0"
+source = "git+https://github.com/jerrysxie/embassy-npcx?branch=embassy-sync-mutex-uptake#32cb76af38a1b8ac205dbdc5d610414ae359afa9"

@@ -55,7 +55,7 @@ Initialization follows a fixed sequence:
 
 ### Inter-task communication
 
-Tasks communicate through `PubSubChannel<ThreadModeRawMutex, Message, ...>` — a typed publish/subscribe bus. Each platform defines its own `Message` enum.
+Tasks communicate through `PubSubChannel<GlobalRawMutex, Message, ...>` — a typed publish/subscribe bus. Each platform defines its own `Message` enum.
 
 ## Key Conventions
 
@@ -77,7 +77,7 @@ let service = time_alarm_service::Service::init(&TIME_SERVICE, ...).await;
 
 ### I2C bus sharing
 
-I2C buses are shared via `Mutex<ThreadModeRawMutex, I2cMaster<'static, Async>>` wrapped in a `StaticCell`, then accessed through `I2cDevice::new(locked_bus)` from `embassy-embedded-hal::shared_bus`. Multiple peripherals on the same bus each get their own `I2cDevice` handle.
+I2C buses are shared via `Mutex<GlobalRawMutex, I2cMaster<'static, Async>>` wrapped in a `StaticCell`, then accessed through `I2cDevice::new(locked_bus)` from `embassy-embedded-hal::shared_bus`. Multiple peripherals on the same bus each get their own `I2cDevice` handle.
 
 ### Error handling
 

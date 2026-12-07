@@ -52,7 +52,7 @@ embassy-executor = { version = "0.10.0", default-features = false, features = [
     "executor-interrupt",
     "defmt",
 ] }
-embassy-microchip = { git = "https://github.com/bjackson312006/embassy", branch = "microchip-uart-buffer-hack.update-embassy", features = [
+embassy-microchip = { git = "https://github.com/kurtjd/embassy", branch = "microchip-uart-buffer-hack.update-embassy", features = [
     "defmt",
     "mec1723n_b0_sz",
     "rt",
@@ -61,7 +61,7 @@ uart-service = { git = "https://github.com/OpenDevicePartnership/embedded-servic
     "defmt",
 ] }
 static_cell = "2.1.0"
-embassy-time = { git = "https://github.com/bjackson312006/embassy", branch = "microchip-uart-buffer-hack.update-embassy" }
+embassy-time = { git = "https://github.com/kurtjd/embassy", branch = "microchip-uart-buffer-hack.update-embassy" }
 embedded-hal = "0.2"
 platform-common = { path = "../platform-common", features = ["mock"] }
 panic-probe = { version = "1.0.0", features = ["print-defmt"] }
@@ -74,11 +74,9 @@ ignored = ["cortex-m", "cortex-m-rt"]
 # embassy-time/embassy-time-driver from crates.io, which would cause a duplicate
 # `links` conflict. Force everyone to use the git versions.
 [patch.crates-io]
-embassy-time = { git = "https://github.com/bjackson312006/embassy", branch = "microchip-uart-buffer-hack.update-embassy" }
-embassy-time-driver = { git = "https://github.com/bjackson312006/embassy", branch = "microchip-uart-buffer-hack.update-embassy" }
-embassy-time-queue-utils = { git = "https://github.com/bjackson312006/embassy", branch = "microchip-uart-buffer-hack.update-embassy" }
-embassy-sync = { git = "https://github.com/bjackson312006/embassy", branch = "microchip-uart-buffer-hack.update-embassy" }
-embassy-executor = { git = "https://github.com/bjackson312006/embassy", branch = "microchip-uart-buffer-hack.update-embassy" }
-embassy-futures = { git = "https://github.com/bjackson312006/embassy", branch = "microchip-uart-buffer-hack.update-embassy" }
-embassy-embedded-hal = { git = "https://github.com/bjackson312006/embassy", branch = "microchip-uart-buffer-hack.update-embassy" }
-embassy-hal-internal = { git = "https://github.com/bjackson312006/embassy", branch = "microchip-uart-buffer-hack.update-embassy" }
+embassy-time = { git = "https://github.com/kurtjd/embassy", branch = "microchip-uart-buffer-hack.update-embassy" }
+embassy-time-driver = { git = "https://github.com/kurtjd/embassy", branch = "microchip-uart-buffer-hack.update-embassy" }
+embassy-time-queue-utils = { git = "https://github.com/kurtjd/embassy", branch = "microchip-uart-buffer-hack.update-embassy" }
+embassy-executor = { git = "https://github.com/kurtjd/embassy", branch = "microchip-uart-buffer-hack.update-embassy" }
+embassy-futures = { git = "https://github.com/kurtjd/embassy", branch = "microchip-uart-buffer-hack.update-embassy" }
+embassy-hal-internal = { git = "https://github.com/kurtjd/embassy", branch = "microchip-uart-buffer-hack.update-embassy" }

@@ -1,0 +1,18 @@
+# Temporary dependency overrides for the embassy-sync PanicRawMutex migration.
+# Once an official embassy-sync release includes PanicRawMutex, update compatible
+# Cargo.toml version requirements and HAL revisions, remove the applicable patches,
+# and run `cargo update` from each standalone crate to refresh its lockfile.
+
+# TODO: Remove once dependencies can use the official PanicRawMutex release directly.
+[patch.crates-io]
+embassy-sync = { git = "https://github.com/embassy-rs/embassy", rev = "3a8eedfa2dd9def1317ea658e9fa14484b133bac" }
+
+# The UART fork has identical sync code; keep its HAL on the same sync instance.
+# TODO: Remove once the HAL and services use the released sync from the same source.
+[patch."https://github.com/kurtjd/embassy"]
+embassy-sync = { git = "https://github.com/embassy-rs/embassy", rev = "3a8eedfa2dd9def1317ea658e9fa14484b133bac" }
+
+# TODO: Remove this time-driver override once its fixes and release uptake land upstream.
+# https://github.com/OpenDevicePartnership/embassy-npcx/pull/46
+[patch."https://github.com/OpenDevicePartnership/embassy-npcx"]
+embassy-npcx = { git = "https://github.com/jerrysxie/embassy-npcx", branch = "embassy-sync-mutex-uptake" }

@@ -18,12 +18,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
-name = "az"
-version = "1.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "be5eb007b7cacc6c660343e96f650fedf4b5a77512399eb952ca6642cf8d13f7"
-
-[[package]]
 name = "bare-metal"
 version = "0.2.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -35,7 +29,7 @@ dependencies = [
 [[package]]
 name = "battery-service"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "battery-service-interface",
  "defmt 0.3.100",
@@ -49,7 +43,7 @@ dependencies = [
 [[package]]
 name = "battery-service-interface"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embedded-batteries-async",
@@ -59,7 +53,7 @@ dependencies = [
 [[package]]
 name = "battery-service-relay"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "battery-service-interface",
  "defmt 0.3.100",
@@ -103,7 +97,7 @@ checksum = "8769c4854c5ada2852ddf6fd09d15cf43d4c2aaeccb4de6432f5402f08a6003b"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn",
+ "syn 2.0.117",
 ]
 
 [[package]]
@@ -132,12 +126,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "bytemuck"
-version = "1.25.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c8efb64bd706a16a1bdde310ae86b351e4d21550d98d056f22f8a7f7a2183fec"
-
-[[package]]
 name = "byteorder"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -161,9 +149,9 @@ checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
 
 [[package]]
 name = "cordyceps"
-version = "0.3.4"
+version = "0.3.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "688d7fbb8092b8de775ef2536f36c8c31f2bc4006ece2e8d8ad2d17d00ce0a2a"
+checksum = "5b9ab7e0ca1d179628fa0172b2b97203c7fa0cd81be2448bd446fb9559ca9261"
 dependencies = [
  "loom",
  "tracing",
@@ -199,7 +187,7 @@ checksum = "e37549a379a9e0e6e576fd208ee60394ccb8be963889eebba3ffe0980364f472"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn",
+ "syn 2.0.117",
 ]
 
 [[package]]
@@ -222,47 +210,6 @@ name = "critical-section"
 version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "790eea4361631c5e7d22598ecd5723ff611904e3344ce8720784c93e3d83d40b"
-
-[[package]]
-name = "crunchy"
-version = "0.2.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "460fbee9c2c2f33933d720630a6a0bac33ba7053db5344fac858d4b8952d77d5"
-
-[[package]]
-name = "darling"
-version = "0.20.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fc7f46116c46ff9ab3eb1597a45688b6715c6e628b5c133e288e709a29bcb4ee"
-dependencies = [
- "darling_core",
- "darling_macro",
-]
-
-[[package]]
-name = "darling_core"
-version = "0.20.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0d00b9596d185e565c2207a0b01f8bd1a135483d02d9b7b0a54b11da8d53412e"
-dependencies = [
- "fnv",
- "ident_case",
- "proc-macro2",
- "quote",
- "strsim",
- "syn",
-]
-
-[[package]]
-name = "darling_macro"
-version = "0.20.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fc34b93ccb385b40dc71c6fceac4b2ad23662c7eeb248cf10d529b7e055b6ead"
-dependencies = [
- "darling_core",
- "quote",
- "syn",
-]
 
 [[package]]
 name = "defmt"
@@ -293,7 +240,7 @@ dependencies = [
  "proc-macro-error2",
  "proc-macro2",
  "quote",
- "syn",
+ "syn 2.0.117",
 ]
 
 [[package]]
@@ -353,25 +300,9 @@ dependencies = [
 ]
 
 [[package]]
-name = "embassy-embedded-hal"
-version = "0.6.0"
-source = "git+https://github.com/bjackson312006/embassy?branch=microchip-uart-buffer-hack.update-embassy#e85b387cf915241a1d9e0ba32ab4a7a1117896b3"
-dependencies = [
- "embassy-futures",
- "embassy-hal-internal",
- "embassy-sync",
- "embedded-hal 0.2.7",
- "embedded-hal 1.0.0",
- "embedded-hal-async",
- "embedded-storage",
- "embedded-storage-async",
- "nb 1.1.0",
-]
-
-[[package]]
 name = "embassy-executor"
 version = "0.10.0"
-source = "git+https://github.com/bjackson312006/embassy?branch=microchip-uart-buffer-hack.update-embassy#e85b387cf915241a1d9e0ba32ab4a7a1117896b3"
+source = "git+https://github.com/kurtjd/embassy?branch=microchip-uart-buffer-hack.update-embassy#be568391974803e1e762a2080ef6a7e483225b3b"
 dependencies = [
  "cordyceps",
  "cortex-m",
@@ -380,88 +311,83 @@ dependencies = [
  "document-features",
  "embassy-executor-macros",
  "embassy-executor-timer-queue",
+ "unitrait",
 ]
 
 [[package]]
 name = "embassy-executor-macros"
 version = "0.8.0"
-source = "git+https://github.com/bjackson312006/embassy?branch=microchip-uart-buffer-hack.update-embassy#e85b387cf915241a1d9e0ba32ab4a7a1117896b3"
+source = "git+https://github.com/kurtjd/embassy?branch=microchip-uart-buffer-hack.update-embassy#be568391974803e1e762a2080ef6a7e483225b3b"
 dependencies = [
- "darling",
  "proc-macro2",
  "quote",
- "syn",
+ "syn 3.0.10",
 ]
 
 [[package]]
 name = "embassy-executor-timer-queue"
-version = "0.1.0"
-source = "git+https://github.com/bjackson312006/embassy?branch=microchip-uart-buffer-hack.update-embassy#e85b387cf915241a1d9e0ba32ab4a7a1117896b3"
+version = "0.1.1"
+source = "git+https://github.com/kurtjd/embassy?branch=microchip-uart-buffer-hack.update-embassy#be568391974803e1e762a2080ef6a7e483225b3b"
+dependencies = [
+ "unitrait",
+]
 
 [[package]]
 name = "embassy-futures"
 version = "0.1.2"
-source = "git+https://github.com/bjackson312006/embassy?branch=microchip-uart-buffer-hack.update-embassy#e85b387cf915241a1d9e0ba32ab4a7a1117896b3"
+source = "git+https://github.com/kurtjd/embassy?branch=microchip-uart-buffer-hack.update-embassy#be568391974803e1e762a2080ef6a7e483225b3b"
 
 [[package]]
 name = "embassy-hal-internal"
 version = "0.5.0"
-source = "git+https://github.com/bjackson312006/embassy?branch=microchip-uart-buffer-hack.update-embassy#e85b387cf915241a1d9e0ba32ab4a7a1117896b3"
+source = "git+https://github.com/kurtjd/embassy?branch=microchip-uart-buffer-hack.update-embassy#be568391974803e1e762a2080ef6a7e483225b3b"
 dependencies = [
  "cortex-m",
  "critical-section",
  "defmt 1.1.0",
- "num-traits",
 ]
 
 [[package]]
 name = "embassy-microchip"
 version = "0.1.0"
-source = "git+https://github.com/bjackson312006/embassy?branch=microchip-uart-buffer-hack.update-embassy#e85b387cf915241a1d9e0ba32ab4a7a1117896b3"
+source = "git+https://github.com/kurtjd/embassy?branch=microchip-uart-buffer-hack.update-embassy#be568391974803e1e762a2080ef6a7e483225b3b"
 dependencies = [
  "cortex-m",
  "cortex-m-rt",
  "critical-section",
  "defmt 1.1.0",
  "document-features",
- "embassy-embedded-hal",
- "embassy-futures",
  "embassy-hal-internal",
  "embassy-sync",
- "embassy-time",
  "embassy-time-driver",
  "embassy-time-queue-utils",
  "embedded-hal 0.2.7",
  "embedded-hal 1.0.0",
  "embedded-hal-async",
- "embedded-hal-nb",
  "embedded-io 0.7.1",
  "embedded-io-async 0.7.0",
- "fixed",
  "mec17xx-pac",
- "nb 1.1.0",
 ]
 
 [[package]]
 name = "embassy-sync"
 version = "0.8.0"
-source = "git+https://github.com/bjackson312006/embassy?branch=microchip-uart-buffer-hack.update-embassy#e85b387cf915241a1d9e0ba32ab4a7a1117896b3"
+source = "git+https://github.com/embassy-rs/embassy?rev=3a8eedfa2dd9def1317ea658e9fa14484b133bac#3a8eedfa2dd9def1317ea658e9fa14484b133bac"
 dependencies = [
- "cfg-if",
  "critical-section",
  "defmt 1.1.0",
  "embedded-io-async 0.7.0",
  "futures-core",
  "futures-sink",
  "heapless",
+ "mutex-traits",
 ]
 
 [[package]]
 name = "embassy-time"
 version = "0.5.1"
-source = "git+https://github.com/bjackson312006/embassy?branch=microchip-uart-buffer-hack.update-embassy#e85b387cf915241a1d9e0ba32ab4a7a1117896b3"
+source = "git+https://github.com/kurtjd/embassy?branch=microchip-uart-buffer-hack.update-embassy#be568391974803e1e762a2080ef6a7e483225b3b"
 dependencies = [
- "cfg-if",
  "critical-section",
  "defmt 1.1.0",
  "document-features",
@@ -475,7 +401,7 @@ dependencies = [
 [[package]]
 name = "embassy-time-driver"
 version = "0.2.2"
-source = "git+https://github.com/bjackson312006/embassy?branch=microchip-uart-buffer-hack.update-embassy#e85b387cf915241a1d9e0ba32ab4a7a1117896b3"
+source = "git+https://github.com/kurtjd/embassy?branch=microchip-uart-buffer-hack.update-embassy#be568391974803e1e762a2080ef6a7e483225b3b"
 dependencies = [
  "document-features",
 ]
@@ -483,7 +409,7 @@ dependencies = [
 [[package]]
 name = "embassy-time-queue-utils"
 version = "0.3.2"
-source = "git+https://github.com/bjackson312006/embassy?branch=microchip-uart-buffer-hack.update-embassy#e85b387cf915241a1d9e0ba32ab4a7a1117896b3"
+source = "git+https://github.com/kurtjd/embassy?branch=microchip-uart-buffer-hack.update-embassy#be568391974803e1e762a2080ef6a7e483225b3b"
 dependencies = [
  "embassy-executor-timer-queue",
  "heapless",
@@ -569,16 +495,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "embedded-hal-nb"
-version = "1.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fba4268c14288c828995299e59b12babdbe170f6c6d73731af1b4648142e8605"
-dependencies = [
- "embedded-hal 1.0.0",
- "nb 1.1.0",
-]
-
-[[package]]
 name = "embedded-io"
 version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -655,7 +571,7 @@ dependencies = [
 [[package]]
 name = "embedded-services"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "bitfield 0.17.0",
  "cortex-m",
@@ -671,21 +587,6 @@ dependencies = [
  "portable-atomic",
  "serde",
  "typenum",
-]
-
-[[package]]
-name = "embedded-storage"
-version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a21dea9854beb860f3062d10228ce9b976da520a73474aed3171ec276bc0c032"
-
-[[package]]
-name = "embedded-storage-async"
-version = "0.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1763775e2323b7d5f0aa6090657f5e21cfa02ede71f5dc40eead06d64dcd15cc"
-dependencies = [
- "embedded-storage",
 ]
 
 [[package]]
@@ -706,24 +607,6 @@ name = "find-msvc-tools"
 version = "0.1.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582"
-
-[[package]]
-name = "fixed"
-version = "1.31.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9af2cbf772fa6d1c11358f92ef554cb6b386201210bcf0e91fb7fba8a907fb40"
-dependencies = [
- "az",
- "bytemuck",
- "half",
- "typenum",
-]
-
-[[package]]
-name = "fnv"
-version = "1.0.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
 
 [[package]]
 name = "futures-core"
@@ -763,17 +646,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "half"
-version = "2.7.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6ea2d84b969582b4b1864a92dc5d27cd2b77b622a8d79306834f1be5ba20d84b"
-dependencies = [
- "cfg-if",
- "crunchy",
- "zerocopy",
-]
-
-[[package]]
 name = "hash32"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -784,9 +656,9 @@ dependencies = [
 
 [[package]]
 name = "heapless"
-version = "0.9.3"
+version = "0.9.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "25ba4bd83f9415b58b4ed8dc5714c76e626a105be4646c02630ad730ad3b5aa4"
+checksum = "411fdef4df93751117bd9ef8caa0e7f99c65dafec5bd84313eb8e2fdd75e32f2"
 dependencies = [
  "hash32",
  "stable_deref_trait",
@@ -797,12 +669,6 @@ name = "heck"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
-
-[[package]]
-name = "ident_case"
-version = "1.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b9e0384b61958566e926dc50660321d12159025e767c18e043daf26b70104c39"
 
 [[package]]
 name = "lazy_static"
@@ -853,7 +719,7 @@ dependencies = [
 [[package]]
 name = "mctp-rs"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "bit-register 0.1.0 (git+https://github.com/OpenDevicePartnership/odp-utilities)",
  "crc",
@@ -873,7 +739,6 @@ checksum = "5f21dce65d8af922b93d08336f6450629f51d1d1c7561ffe01b7cac4e735192d"
 dependencies = [
  "cortex-m",
  "cortex-m-rt",
- "defmt 1.1.0",
 ]
 
 [[package]]
@@ -881,6 +746,12 @@ name = "memchr"
 version = "2.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79"
+
+[[package]]
+name = "mutex-traits"
+version = "1.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3929f2b5633d29cf7b6624992e5f3c1e9334f1193423e12d17be4faf678cde3f"
 
 [[package]]
 name = "nb"
@@ -933,13 +804,13 @@ checksum = "680998035259dcfcafe653688bf2aa6d3e2dc05e98be6ab46afb089dc84f1df8"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn",
+ "syn 2.0.117",
 ]
 
 [[package]]
 name = "odp-service-common"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "embedded-services",
  "static_cell",
@@ -1016,7 +887,7 @@ checksum = "c33a9471896f1c69cecef8d20cbe2f7accd12527ce60845ff44c153bb2a21b49"
 [[package]]
 name = "power-policy-interface"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embassy-sync",
@@ -1027,7 +898,7 @@ dependencies = [
 [[package]]
 name = "power-policy-service"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embassy-futures",
@@ -1057,7 +928,7 @@ dependencies = [
  "proc-macro-error-attr2",
  "proc-macro2",
  "quote",
- "syn",
+ "syn 2.0.117",
 ]
 
 [[package]]
@@ -1158,7 +1029,7 @@ checksum = "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn",
+ "syn 2.0.117",
 ]
 
 [[package]]
@@ -1213,12 +1084,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "strsim"
-version = "0.11.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
-
-[[package]]
 name = "subenum"
 version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1227,7 +1092,7 @@ dependencies = [
  "heck",
  "proc-macro2",
  "quote",
- "syn",
+ "syn 2.0.117",
 ]
 
 [[package]]
@@ -1242,9 +1107,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "syn"
+version = "3.0.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "unicode-ident",
+]
+
+[[package]]
 name = "thermal-service"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embassy-futures",
@@ -1261,7 +1137,7 @@ dependencies = [
 [[package]]
 name = "thermal-service-interface"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embassy-time",
@@ -1272,7 +1148,7 @@ dependencies = [
 [[package]]
 name = "thermal-service-relay"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embedded-services",
@@ -1298,7 +1174,7 @@ checksum = "ebc4ee7f67670e9b64d05fa4253e753e016c6c95ff35b89b7941d6b856dec1d5"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn",
+ "syn 2.0.117",
 ]
 
 [[package]]
@@ -1313,7 +1189,7 @@ dependencies = [
 [[package]]
 name = "time-alarm-service"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embassy-futures",
@@ -1329,7 +1205,7 @@ dependencies = [
 [[package]]
 name = "time-alarm-service-interface"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "bitfield 0.17.0",
  "defmt 0.3.100",
@@ -1342,7 +1218,7 @@ dependencies = [
 [[package]]
 name = "time-alarm-service-relay"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "bitfield 0.17.0",
  "defmt 0.3.100",
@@ -1372,7 +1248,7 @@ checksum = "7490cfa5ec963746568740651ac6781f701c9c5ea257c58e057f3ba8cf69e8da"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn",
+ "syn 2.0.117",
 ]
 
 [[package]]
@@ -1423,7 +1299,7 @@ checksum = "40ce102ab67701b8526c123c1bab5cbe42d7040ccfd0f64af1a385808d2f43de"
 [[package]]
 name = "uart-service"
 version = "0.1.0"
-source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#695fae0a6eb505af74f72fe7c326911a4400beeb"
+source = "git+https://github.com/OpenDevicePartnership/embedded-services?branch=main#82faef4c58bf6cc23aa16683ce73a3818c55df87"
 dependencies = [
  "defmt 0.3.100",
  "embassy-sync",
@@ -1437,6 +1313,24 @@ name = "unicode-ident"
 version = "1.0.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
+
+[[package]]
+name = "unitrait"
+version = "2.0.0"
+source = "git+https://github.com/embassy-rs/unitrait?rev=bb96601b3d293fa27d1ca2891f6ea148e534e433#bb96601b3d293fa27d1ca2891f6ea148e534e433"
+dependencies = [
+ "unitrait-macros",
+]
+
+[[package]]
+name = "unitrait-macros"
+version = "2.0.0"
+source = "git+https://github.com/embassy-rs/unitrait?rev=bb96601b3d293fa27d1ca2891f6ea148e534e433#bb96601b3d293fa27d1ca2891f6ea148e534e433"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
+]
 
 [[package]]
 name = "uuid"
@@ -1512,5 +1406,10 @@ checksum = "70e3cd084b1788766f53af483dd21f93881ff30d7320490ec3ef7526d203bad4"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn",
+ "syn 2.0.117",
 ]
+
+[[patch.unused]]
+name = "embassy-npcx"
+version = "0.1.0"
+source = "git+https://github.com/jerrysxie/embassy-npcx?branch=embassy-sync-mutex-uptake#32cb76af38a1b8ac205dbdc5d610414ae359afa9"

@@ -114,9 +114,13 @@ an agent must respect:
   `#[embassy_executor::main] async fn main(spawner: Spawner)`. All
   concurrency is cooperative async tasks.
 - **Inter-task comms** go through a typed
-  `PubSubChannel<ThreadModeRawMutex, Message, ...>` per platform.
-- **Shared I2C** via `Mutex<ThreadModeRawMutex, I2cMaster<'static, Async>>`
+  `PubSubChannel<GlobalRawMutex, Message, ...>` per platform.
+- **Shared I2C** via `Mutex<GlobalRawMutex, I2cMaster<'static, Async>>`
   inside a `StaticCell`, accessed through `I2cDevice::new(...)`.
+- **Raw mutex selection:** use `embedded_services::GlobalRawMutex`
+  (`PanicRawMutex` on Cortex-M, `CriticalSectionRawMutex` elsewhere).
+  Blocking mutexes are non-reentrant; `lock` provides `&mut T` and
+  recursively locking the same mutex panics.
 - **Logging:** `defmt` only, transported over RTT. Derive
   `defmt::Format` on logged types.
 - **Panic handlers:** `panic_halt` in release, `panic_probe` in debug

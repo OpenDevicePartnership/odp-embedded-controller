@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797610117982,
+  "lastUpdate": 1797610124569,
   "repoUrl": "https://github.com/OpenDevicePartnership/odp-embedded-controller",
   "entries": {
     "dev-npcx": [
@@ -930,6 +930,36 @@ window.BENCHMARK_DATA = {
             "value": 71.32,
             "unit": "KiB",
             "extra": "RAM Size: 5.59 KiB\nDependency Count: 337\nVersion: rustc 1.100.0 (0ef1bc386 2026-11-09)"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "kdinelle@microsoft.com",
+            "name": "Kurtis Dinelle",
+            "username": "kurtjd"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "fd17955956fc0ed709ebbe18998a68b75e6fec94",
+          "message": "Add dev-zephyr platform (#64)",
+          "timestamp": "2026-12-18T08:07:04-08:00",
+          "tree_id": "19b26ac1a7b63c31fe56b35e0dfee2307e63b246",
+          "url": "https://github.com/OpenDevicePartnership/odp-embedded-controller/commit/fd17955956fc0ed709ebbe18998a68b75e6fec94"
+        },
+        "date": 1797610124109,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Binary Size",
+            "value": 71.32,
+            "unit": "KiB",
+            "extra": "RAM Size: 5.59 KiB\nDependency Count: 337\nVersion: rustc 1.100.1 (20ddd0171 2026-11-25)"
           }
         ]
       }

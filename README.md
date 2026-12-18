@@ -14,21 +14,34 @@ architecture, current areas of investment, and key repositories.
 
 ## Scope
 
-This repository hosts the four public `dev-*` development targets and their
-shared `platform-common` library. Vendor- and silicon-specific production
+This repository hosts four Cargo-based development targets, their shared
+`platform-common` library, and a launcher for the Zephyr ODP sample.
+Vendor- and silicon-specific production
 platforms are maintained separately and are not in scope here.
 
 ## Platforms
 
-| Crate | Role | Target |
+| Platform | Role | Target |
 | ----- | ---- | ------ |
 | `platform-common` | Shared `no_std` library crate — HAL traits, board abstractions, common services | (library, no build target) |
 | `dev-imxrt` | Development target on NXP i.MXRT685S (Cortex-M33) | `thumbv8m.main-none-eabihf` |
 | `dev-mcxa` | Development target on NXP MCXA266 (Cortex-M33) | `thumbv8m.main-none-eabihf` |
 | `dev-npcx` | Development target on Nuvoton NPCX498M (Cortex-M4F) | `thumbv7em-none-eabihf` |
 | `dev-qemu` | Development target under QEMU `ec` machine (RISC-V 32-bit) | `riscv32imac-unknown-none-elf` |
+| [dev-zephyr](./platform/dev-zephyr/README.md) | Zephyr ODP sample on 64-bit Linux or WSL2 | `native_sim/native/64` |
 
-`platform-common` is consumed by each `dev-*` crate and contains no platform-specific code.
+`platform-common` is consumed by each Cargo-based `dev-*` crate and contains no platform-specific code.
+
+## Try ODP on Zephyr without hardware
+
+With [the host prerequisites](./platform/dev-zephyr/README.md#quick-start) installed, run:
+
+```sh
+./platform/dev-zephyr/zephyr-ec.sh
+```
+
+The launcher downloads and builds the upstream sample on first use. Watch the EC
+services start and report simulated temperatures, then press Ctrl+C to stop.
 
 ## Toolchain
 
@@ -50,7 +63,7 @@ cargo install flip-link --locked
 
 ## Build
 
-Build and lint a single platform:
+Build and lint a single Cargo-based platform:
 
 ```console
 cd platform/<name>
@@ -82,8 +95,8 @@ cargo deny --locked check
 
 ### Full local quality gate
 
-`scripts/check-all.sh` runs every gate (fmt + build + clippy -D warnings +
-cargo-deny) across all three dev-* platforms — the same checks CI runs:
+`scripts/check-all.sh` runs the Cargo gates (fmt + build + clippy -D warnings +
+cargo-deny) across the Cargo platforms and syntax-checks the Zephyr launcher:
 
 ```console
 bash scripts/check-all.sh
@@ -110,8 +123,8 @@ isn't installed. Run it before opening a PR to reproduce CI locally.
 CI lives under `.github/workflows/`:
 
 - `check.yml` — per-platform fmt, clippy, build, doc, cargo-hack, cargo-deny,
-  cargo-machete, and msrv across the public matrix (`dev-imxrt`, `dev-npcx`, `dev-qemu`).
-- `nostd.yml` — verifies `platform-common` and `dev-*` remain `no_std`-clean.
+  cargo-machete, and msrv for the Cargo platforms, plus a `dev-zephyr` boot test.
+- `nostd.yml` — verifies `platform-common` and the Cargo platforms remain `no_std`-clean.
 - `benchmark.yml`, `rolling.yml` — secondary lanes (binsize tracking on
   `dev-imxrt`/`dev-npcx`; nightly dep update verification).
 - `docs.yml` — builds the project mdBook and publishes it to GitHub Pages

@@ -321,6 +321,30 @@ jobs:
         working-directory: platform/${{ matrix.platform }}
         run: cargo build --locked
 
+  zephyr:
+    # West builds the upstream no_std sample; there is no local Cargo crate.
+    name: dev-zephyr / native_sim / boot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Install native simulator build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-venv build-essential cmake ninja-build device-tree-compiler libclang-dev
+
+      - name: Boot the EC and verify a temperature reading
+        shell: bash
+        run: |
+          ./platform/dev-zephyr/zephyr-ec.sh -- --stop_at=1 2>&1 | tee "$RUNNER_TEMP/zephyr.log"
+          grep -Fq 'Embedded services initialized' "$RUNNER_TEMP/zephyr.log"
+          grep -Fq 'Temperature read out success' "$RUNNER_TEMP/zephyr.log"
+
   integration-test:
     # Runs `dev-qemu` and exercises all `ec-test-cli` commands against it
     runs-on: ubuntu-latest

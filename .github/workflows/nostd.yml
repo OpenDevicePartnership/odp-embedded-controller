@@ -22,6 +22,7 @@ jobs:
 
     strategy:
       matrix:
+        # dev-zephyr's no_std application is built by West in check.yml, not standalone Cargo.
         include:
           - platform: dev-imxrt
             target: thumbv8m.main-none-eabihf

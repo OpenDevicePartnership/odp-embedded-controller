@@ -1,0 +1,13 @@
+manifest:
+  projects:
+    # native_sim needs no hardware HALs from Zephyr's full manifest.
+    - name: zephyr
+      url: https://github.com/zephyrproject-rtos/zephyr.git
+      revision: 4e66dbffab0d56bca34990519c5d1cdcc98dcf36 # v4.5.1
+      clone-depth: 1
+      west-commands: scripts/west-commands.yml
+    - name: lang-rust
+      url: https://github.com/OpenDevicePartnership/zephyr-lang-rust.git
+      revision: b6fde5277b2dba44ce6b659dca094f6ebb647d91 # secure-ec-poc
+      clone-depth: 1
+      path: modules/lang/rust

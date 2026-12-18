@@ -33,6 +33,10 @@ banner() { printf '\n=== %s ===\n' "$*"; }
 
 have() { command -v "$1" >/dev/null 2>&1; }
 
+# Keep the West workspace optional for developers working on the Cargo platforms.
+banner "dev-zephyr :: bash -n"
+bash -n platform/dev-zephyr/zephyr-ec.sh
+
 if ! have flip-link; then
     echo "warning: flip-link not installed — dev-imxrt / dev-mcxa / dev-npcx builds will fail." >&2
     echo "         Install with: cargo install flip-link --locked" >&2
